@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+      'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  }
+  h1 { @apply text-2xl md:text-3xl font-bold text-gray-900; }
+  h2 { @apply text-xl md:text-2xl font-bold text-gray-800; }
+  h3 { @apply text-lg md:text-xl font-semibold text-gray-800; }
+  h4 { @apply text-base md:text-lg font-semibold text-gray-700; }
+}
+
+@layer components {
+  .container-main {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-5 md:p-6;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-md hover:border-primary-200 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg
+      bg-primary-600 text-white font-medium text-sm
+      hover:bg-primary-700 active:bg-primary-800
+      transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg
+      bg-white text-primary-700 border border-primary-300 font-medium text-sm
+      hover:bg-primary-50 active:bg-primary-100
+      transition-colors duration-150;
+  }
+  .tag {
+    @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .tag-blue { @apply tag bg-primary-100 text-primary-700; }
+  .tag-green { @apply tag bg-accent-100 text-accent-700; }
+  .tag-yellow { @apply tag bg-warn-100 text-warn-700; }
+  .tag-red { @apply tag bg-red-100 text-red-700; }
+
+  .warn-box {
+    @apply bg-warn-50 border-l-4 border-warn-500 rounded-r-lg p-4 my-4;
+  }
+  .info-box {
+    @apply bg-primary-50 border-l-4 border-primary-500 rounded-r-lg p-4 my-4;
+  }
+  .tip-box {
+    @apply bg-accent-50 border-l-4 border-accent-500 rounded-r-lg p-4 my-4;
+  }
+
+  .section-heading {
+    @apply relative pb-3 mb-6 border-b-2 border-primary-500;
+  }
+  .section-heading::after {
+    content: '';
+    @apply absolute bottom-[-2px] left-0 w-16 h-0.5 bg-primary-700;
+  }
+
+  .toc-link {
+    @apply block py-1.5 px-3 text-sm text-gray-600 hover:text-primary-600 hover:bg-primary-50 rounded-md transition-colors;
+  }
+  .toc-link.active {
+    @apply text-primary-700 bg-primary-50 font-medium;
+  }
+
+  .exercise-card {
+    @apply card border-l-4 border-l-primary-500;
+  }
+  .answer-box {
+    @apply bg-gray-50 border border-gray-200 rounded-lg p-4 mt-3;
+  }
+}
+
+/* KaTeX overrides */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5em 0;
+}
+.katex-display > .katex {
+  white-space: normal;
+}
+.katex { font-size: 1.1em; }
+
+@media (max-width: 640px) {
+  .katex { font-size: 1em; }
+  .katex-display { padding: 0.25em 0; }
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Print styles */
+@media print {
+  nav, footer, .no-print { display: none !important; }
+  body { background: white; }
+}
