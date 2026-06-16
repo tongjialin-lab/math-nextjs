@@ -1,35 +1,52 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo ========================================
-echo   数学学习网站 - 部署到 GitHub Pages
-echo ========================================
+
+echo ==========================================
+echo   数学学习网站 - 一键部署到 GitHub Pages
+echo ==========================================
 echo.
-echo 即将推送代码（包含 GitHub Actions 部署配置）
+
+echo [1/4] 构建网站...
+call npm run build
+if %ERRORLEVEL% NEQ 0 (
+    echo 构建失败，请检查错误信息
+    pause
+    exit /b 1
+)
+echo 构建完成！
+
 echo.
-echo [1/2] 提交更新...
-git add -A
-git commit -m "update: deploy workflow" 2>nul
-echo [2/2] 推送代码到 GitHub...
-echo 提示：如果弹出登录窗口，请登录后继续。
+echo [2/4] 准备部署文件...
+git add -f out
+git commit -m "build: output static files" 2>nul
+
+echo [3/4] 推送到 gh-pages 分支...
+git subtree push --prefix=out origin gh-pages
+
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo ==========================================
+    echo 推送失败，可能是网络问题。重试中...
+    echo ==========================================
+    git subtree push --prefix=out origin gh-pages
+)
+
 echo.
-git push origin main
+echo [4/4] 清理并推送 main 分支更新...
+git reset HEAD~1 --soft 2>nul
+git reset HEAD out 2>nul
+
 echo.
-echo ========================================
-echo 推送完成！
+echo ==========================================
+echo 部署完成！
 echo.
-echo 接下来需要手动操作（仅需一次）：
+echo 如果还没设置 GitHub Pages：
+echo 1. 打开 https://github.com/tongjialin-lab/math-nextjs/settings/pages
+echo 2. Source 选 "Deploy from a branch"
+echo 3. Branch 选 "gh-pages"，目录 "/ (root)"
+echo 4. 点 Save
 echo.
-echo 1. 打开：
-echo    https://github.com/tongjialin-lab/math-nextjs/settings/pages
-echo.
-echo 2. 在 Build and deployment 区域：
-echo    - Source 选择 "GitHub Actions"
-echo    （不是 Deploy from a branch！）
-echo.
-echo 3. 保存后，GitHub Actions 会自动构建并部署 out/ 目录
-echo    等待约 1-2 分钟后访问：
-echo.
-echo    https://tongjialin-lab.github.io/math-nextjs/
-echo ========================================
+echo 网站地址：https://tongjialin-lab.github.io/math-nextjs/
+echo ==========================================
 pause
